@@ -1,0 +1,32 @@
+{
+  "name": "@flapjax/in-app-messages",
+  "version": "1.1.0",
+  "description": "Shows Flapjax in-app messages (toasts, pop-ups, popovers) on your website and delivers in-app events to your code",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./index.d.ts",
+  "unpkg": "./dist/flapjax-popups.js",
+  "jsdelivr": "./dist/flapjax-popups.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./script": "./dist/flapjax-popups.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "index.d.ts", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run && tsc --noEmit -p test-types",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.7",
+    "pusher-js": "^8.4.0"
+  }
+}

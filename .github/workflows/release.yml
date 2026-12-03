@@ -1,0 +1,33 @@
+name: release
+# Push a tag named <package folder>-v<version>, for example in-app-messages-v1.1.0.
+on:
+  push:
+    tags: ['in-app-messages-v*', 'browser-facts-v*']
+permissions:
+  contents: read
+  id-token: write   # npm provenance
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run check
+      - name: Tag must match the package version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          folder="${TAG%-v*}"
+          version="${TAG##*-v}"
+          actual="$(node -p "require('./packages/$folder/package.json').version")"
+          if [ "$version" != "$actual" ]; then echo "tag says $version, package.json says $actual"; exit 1; fi
+          echo "FOLDER=$folder" >> "$GITHUB_ENV"
+      - run: npm publish --access public --provenance
+        working-directory: packages/${{ env.FOLDER }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

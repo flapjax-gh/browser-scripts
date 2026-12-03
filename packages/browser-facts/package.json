@@ -1,0 +1,27 @@
+{
+  "name": "@flapjax/browser-facts",
+  "version": "1.1.0",
+  "description": "Reads a few standard browser settings for the Flapjax risk checks. No cookies, no storage, no network requests",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./index.d.ts",
+  "unpkg": "./dist/flapjax-browser.js",
+  "jsdelivr": "./dist/flapjax-browser.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./script": "./dist/flapjax-browser.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "index.d.ts", "README.md"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run && tsc --noEmit -p test-types",
+    "prepublishOnly": "npm run build && npm test"
+  }
+}

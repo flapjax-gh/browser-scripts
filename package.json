@@ -1,0 +1,17 @@
+{
+  "name": "flapjax-browser-scripts",
+  "private": true,
+  "description": "The Flapjax scripts that run on a client's website: in-app messages and browser facts",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "check": "npm run build && npm run test && node scripts/check-packages.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "jsdom": "26.1.0",
+    "typescript": "5.6.3",
+    "vitest": "3.2.4"
+  }
+}
