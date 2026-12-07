@@ -3,9 +3,11 @@ name: release
 on:
   push:
     tags: ['in-app-messages-v*', 'browser-facts-v*']
+# No npm token: npm trusts this workflow (trusted publishing). Each package lists this repository and this
+# file name under Settings > Trusted publishing on npmjs.com, so do not rename the file.
 permissions:
   contents: read
-  id-token: write   # npm provenance
+  id-token: write   # lets npm verify the run
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -13,9 +15,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: 24   # trusted publishing needs Node 22.14+ and npm 11.5.1+
           registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11 && npm --version
       - run: npm ci
       - run: npm run check
       - name: Tag must match the package version
@@ -27,7 +29,5 @@ jobs:
           actual="$(node -p "require('./packages/$folder/package.json').version")"
           if [ "$version" != "$actual" ]; then echo "tag says $version, package.json says $actual"; exit 1; fi
           echo "FOLDER=$folder" >> "$GITHUB_ENV"
-      - run: npm publish --access public --provenance
+      - run: npm publish --access public
         working-directory: packages/${{ env.FOLDER }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

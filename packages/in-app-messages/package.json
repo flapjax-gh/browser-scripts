@@ -2,7 +2,13 @@
   "name": "@flapjax/in-app-messages",
   "version": "1.1.0",
   "description": "Shows Flapjax in-app messages (toasts, pop-ups, popovers) on your website and delivers in-app events to your code",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flapjax-gh/browser-scripts.git",
+    "directory": "packages/in-app-messages"
+  },
+  "publishConfig": { "access": "public" },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

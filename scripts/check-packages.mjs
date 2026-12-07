@@ -18,8 +18,9 @@ try {
     const out = JSON.parse(run('npm', ['pack', '--json', '--pack-destination', work], pkgDir))[0];
     const files = out.files.map((f) => f.path);
     const pkg = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf8'));
-    check(`${pkg.name} tarball holds only dist, types, README and package.json`,
-      files.every((f) => /^(dist\/|index\.d\.ts$|README\.md$|package\.json$)/.test(f)), files.join(', '));
+    check(`${pkg.name} tarball holds only dist, types, README, LICENSE and package.json`,
+      files.every((f) => /^(dist\/|index\.d\.ts$|README\.md$|LICENSE$|package\.json$)/.test(f)), files.join(', '));
+    check(`${pkg.name} ships the licence text`, files.includes('LICENSE'));
     for (const target of [pkg.main, pkg.module, pkg.types, pkg.unpkg, pkg.exports['./script']]) {
       check(`${pkg.name} ships ${target}`, files.includes(target.replace(/^\.\//, '')));
     }

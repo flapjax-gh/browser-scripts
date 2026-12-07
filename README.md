@@ -23,6 +23,8 @@ npm run check    # build, tests, type check, then packs both packages and loads 
 3. Merge to `main`, then push a tag named `<package folder>-v<version>`, for example `in-app-messages-v1.1.0`.
 4. The release workflow builds, tests and publishes that package to npm.
 
+The workflow publishes without a stored npm token: each package on npmjs.com lists this repository and `release.yml` as its trusted publisher (package Settings, Trusted publishing).
+
 Published versions are permanent: clients pin them. Never republish a version; release a new one.
 
 ## Rules for these scripts
